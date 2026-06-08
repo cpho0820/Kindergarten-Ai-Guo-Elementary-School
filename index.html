@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>高雄市三民區愛國國小附設幼兒園</title>
+  <meta name="description" content="高雄市三民區愛國國小附設幼兒園網站原型，提供分班瀏覽、家長照片留言牆與班級活動記錄。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="回到首頁">
+      <span class="brand-mark" aria-hidden="true">愛</span>
+      <span>
+        <strong>愛國附幼</strong>
+        <small>Kaohsiung Sanmin</small>
+      </span>
+    </a>
+    <nav class="nav" aria-label="主要導覽">
+      <a href="#classes">班級</a>
+      <a href="#family-wall">家長交流</a>
+      <a href="#records">活動記錄</a>
+      <a href="#contact">園務資訊</a>
+    </nav>
+    <label class="class-switcher">
+      <span>目前班級</span>
+      <select id="activeClassSelect" aria-label="選擇目前瀏覽班級">
+        <option>海豚班</option>
+        <option>鯨魚班</option>
+        <option>企鵝班</option>
+        <option>小熊班</option>
+      </select>
+    </label>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-media" aria-hidden="true">
+        <img src="assets/kindergarten-hero.png" alt="">
+      </div>
+      <div class="hero-content">
+        <p class="eyebrow">高雄市三民區愛國國小附設幼兒園</p>
+        <h1 id="hero-title">在安心陪伴裡，一起長出勇敢與好奇。</h1>
+        <p class="hero-copy">我們珍惜每一次孩子主動提問、動手嘗試、和同伴合作的時刻。每個班級都有自己的交流牆與活動記錄，讓家長只看見自己班級的內容。</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#family-wall">分享孩子的一刻</a>
+          <a class="button secondary" href="#records">查看班級活動</a>
+        </div>
+      </div>
+      <div class="hero-strip" aria-label="園所重點">
+        <span>分班資料保護</span>
+        <span>家園共學交流</span>
+        <span>不當言詞擋發</span>
+      </div>
+    </section>
+
+    <section class="section intro" aria-labelledby="intro-title">
+      <div>
+        <p class="eyebrow">Current Class</p>
+        <h2 id="intro-title"><span data-active-class>海豚班</span>的專屬交流空間。</h2>
+      </div>
+      <p>請先確認右上角的目前班級。家長留言牆與活動記錄只會顯示該班資料，新增內容也會自動歸到該班，避免不同班級資料互相混雜。</p>
+    </section>
+
+    <section id="classes" class="section classes" aria-labelledby="classes-title">
+      <div class="section-heading">
+        <p class="eyebrow">Classrooms</p>
+        <h2 id="classes-title">四個分班，各有自己的學習風景。</h2>
+      </div>
+      <div class="class-grid">
+        <article class="class-card dolphin">
+          <div class="class-icon" aria-hidden="true">海</div>
+          <h3>海豚班</h3>
+          <p>像海豚一樣喜歡探索與合作，在故事、肢體活動與生活任務中練習表達。</p>
+          <button class="text-button" type="button" data-class-jump="海豚班">進入海豚班</button>
+        </article>
+        <article class="class-card whale">
+          <div class="class-icon" aria-hidden="true">鯨</div>
+          <h3>鯨魚班</h3>
+          <p>以穩定陪伴累積安全感，鼓勵孩子慢慢說、慢慢做，也勇敢完成挑戰。</p>
+          <button class="text-button" type="button" data-class-jump="鯨魚班">進入鯨魚班</button>
+        </article>
+        <article class="class-card penguin">
+          <div class="class-icon" aria-hidden="true">企</div>
+          <h3>企鵝班</h3>
+          <p>重視團體生活與規律，讓孩子在遊戲中學會輪流、等待與彼此照顧。</p>
+          <button class="text-button" type="button" data-class-jump="企鵝班">進入企鵝班</button>
+        </article>
+        <article class="class-card bear">
+          <div class="class-icon" aria-hidden="true">熊</div>
+          <h3>小熊班</h3>
+          <p>用溫柔的節奏接住孩子的需要，陪伴他們建立自理能力與學習信心。</p>
+          <button class="text-button" type="button" data-class-jump="小熊班">進入小熊班</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="family-wall" class="section split" aria-labelledby="wall-title">
+      <div class="panel form-panel">
+        <p class="eyebrow">Family Wall</p>
+        <h2 id="wall-title"><span data-active-class>海豚班</span>家長照片留言牆</h2>
+        <form id="familyForm" class="stacked-form">
+          <div class="locked-class">
+            <span>發表班級</span>
+            <strong data-active-class>海豚班</strong>
+          </div>
+          <label>
+            <span>家長姓名</span>
+            <input name="parentName" type="text" maxlength="20" placeholder="例：王小安媽媽" required>
+          </label>
+          <label>
+            <span>照片</span>
+            <input name="photo" type="file" accept="image/*">
+          </label>
+          <div id="familyPreview" class="image-preview" aria-live="polite"></div>
+          <label>
+            <span>留言</span>
+            <textarea name="message" rows="4" maxlength="160" placeholder="想和老師、同班家長分享的孩子成長片刻。" required></textarea>
+          </label>
+          <div id="familyError" class="form-error" aria-live="assertive"></div>
+          <button class="button primary" type="submit">送出分享</button>
+          <p class="form-note">系統會擋下不雅、辱罵、攻擊與歧視性字眼；正式版仍建議搭配後台審核。</p>
+        </form>
+      </div>
+      <div class="wall-list" aria-live="polite">
+        <div class="list-header">
+          <h3><span data-active-class>海豚班</span>最新分享</h3>
+          <button class="text-button" type="button" data-clear="family">清除本班示範內容</button>
+        </div>
+        <div id="familyWall" class="card-list"></div>
+      </div>
+    </section>
+
+    <section id="records" class="section records" aria-labelledby="records-title">
+      <div class="section-heading">
+        <p class="eyebrow">Learning Records</p>
+        <h2 id="records-title"><span data-active-class>海豚班</span>班級活動記錄</h2>
+        <p>目前只顯示所選班級的活動相簿。老師新增活動時，內容會自動歸入目前班級。</p>
+      </div>
+      <div class="record-layout">
+        <div class="panel form-panel">
+          <form id="recordForm" class="stacked-form">
+            <div class="locked-class">
+              <span>新增班級</span>
+              <strong data-active-class>海豚班</strong>
+            </div>
+            <label>
+              <span>活動名稱</span>
+              <input name="activityTitle" type="text" maxlength="28" placeholder="例：校園植物觀察" required>
+            </label>
+            <label>
+              <span>活動日期</span>
+              <input name="activityDate" type="date" required>
+            </label>
+            <label>
+              <span>活動照片</span>
+              <input name="activityPhoto" type="file" accept="image/*">
+            </label>
+            <div id="recordPreview" class="image-preview" aria-live="polite"></div>
+            <label>
+              <span>活動紀錄</span>
+              <textarea name="activityNote" rows="5" maxlength="220" placeholder="記錄孩子觀察、合作、創作或分享的過程。" required></textarea>
+            </label>
+            <div id="recordError" class="form-error" aria-live="assertive"></div>
+            <button class="button primary" type="submit">新增活動</button>
+          </form>
+        </div>
+        <div class="record-board">
+          <div class="privacy-note">
+            <strong>分班瀏覽限制</strong>
+            <span>現在只顯示<span data-active-class>海豚班</span>資料，切換班級後才會看到該班留言與活動。</span>
+          </div>
+          <div class="list-header">
+            <h3><span data-active-class>海豚班</span>活動相簿</h3>
+            <button class="text-button" type="button" data-clear="records">清除本班示範內容</button>
+          </div>
+          <div id="recordList" class="record-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact" aria-labelledby="contact-title">
+      <div>
+        <p class="eyebrow">Notice</p>
+        <h2 id="contact-title">園務資訊</h2>
+        <p>正式上線前可再補入招生簡章、行事曆、聯絡電話、接送規範與餐點公告，並依校方資料確認所有公開資訊。</p>
+      </div>
+      <div class="notice-grid">
+        <article>
+          <strong>親師溝通</strong>
+          <span>以尊重、即時、清楚為原則，讓孩子在家與在校的支持能銜接起來。</span>
+        </article>
+        <article>
+          <strong>分班保護</strong>
+          <span>前台先以班級切換限制可見資料；正式版建議加入帳號、登入與班級權限。</span>
+        </article>
+        <article>
+          <strong>留言安全</strong>
+          <span>送出前會檢查不當言詞，避免攻擊、辱罵或歧視內容出現在班級頁面。</span>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>高雄市三民區愛國國小附設幼兒園網站原型</p>
+    <p>目前為前端示範，正式上線請搭配登入權限、後端審核與資料庫。</p>
+  </footer>
+
+  <template id="emptyStateTemplate">
+    <div class="empty-state">
+      <strong>本班目前尚無資料</strong>
+      <span>新增第一則分享或活動記錄後，內容會出現在這裡。</span>
+    </div>
+  </template>
+
+  <script src="script.js?v=20260606-moderation-2"></script>
+</body>
+</html>
